@@ -1,6 +1,5 @@
 <?php
 class Time_to_Read extends Plugin {
-	private $host;
 
 	function about() {
 		return array(1.0,
@@ -9,9 +8,7 @@ class Time_to_Read extends Plugin {
 	}
 
 	function init($host) {
-		$this->host = $host;
 
-		//$host->add_hook($host::HOOK_PREFS_TAB, $this);
 	}
 
 	function get_js() {
@@ -24,15 +21,5 @@ class Time_to_Read extends Plugin {
 
 	function api_version() {
 		return 2;
-	}
-
-	function hook_prefs_tab($args) {
-		if ($args != "prefPrefs") return;
-
-		print "<div dojoType='dijit.layout.AccordionPane'
-			title=\"<i class='material-icons'>photo</i> ".$this->__('Test-Test')."\">";
-
-		print "</div>";
-
 	}
 }
